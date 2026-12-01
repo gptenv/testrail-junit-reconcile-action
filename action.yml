@@ -1,0 +1,51 @@
+name: TestRail JUnit Upload Reconciliation
+description: Check whether uploaded TestRail results agree with the JUnit shards in a CI batch.
+author: gptenv
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  results:
+    description: Path to the JSON array of TestRail result rows for one run.
+    required: true
+  tests:
+    description: Path to TestRail test rows when a result omits its case ID.
+    required: false
+  junit-directory:
+    description: Directory with the XML reports from this upload.
+    required: true
+  upload-start:
+    description: Inclusive upload start in Unix seconds.
+    required: true
+  upload-end:
+    description: Exclusive upload end in Unix seconds.
+    required: true
+  skipped-status:
+    description: TestRail status ID for skipped results.
+    default: '4'
+  mode:
+    description: Use quote for a free preview or pay for one 0.02 USDC comparison on Base.
+    default: quote
+outputs:
+  matches:
+    description: Whether the paid comparison matched.
+    value: ${{ steps.reconcile.outputs.matches }}
+  receipt:
+    description: Base transaction hash after settlement.
+    value: ${{ steps.reconcile.outputs.receipt }}
+  report-path:
+    description: Local path to the paid report and receipt.
+    value: ${{ steps.reconcile.outputs.report-path }}
+runs:
+  using: composite
+  steps:
+    - id: reconcile
+      uses: defcron/release-data-qa-mcp/actions/testrail-reconcile@cc3eeaf695f394643fc8c91adb15bddccc75c429
+      with:
+        results: ${{ inputs.results }}
+        tests: ${{ inputs.tests }}
+        junit-directory: ${{ inputs.junit-directory }}
+        upload-start: ${{ inputs.upload-start }}
+        upload-end: ${{ inputs.upload-end }}
+        skipped-status: ${{ inputs.skipped-status }}
+        mode: ${{ inputs.mode }}

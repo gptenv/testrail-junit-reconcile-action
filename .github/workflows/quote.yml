@@ -1,0 +1,21 @@
+name: Quote smoke test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Preview a quote using a synthetic upload
+        uses: ./
+        with:
+          results: fixtures/results.json
+          tests: fixtures/tests.json
+          junit-directory: fixtures
+          upload-start: '1700000000'
+          upload-end: '1700000010'
