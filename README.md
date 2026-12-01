@@ -2,6 +2,14 @@
 
 Check one TestRail upload against its source JUnit reports. The paid report flags missing, extra, mismatched, and unmapped case results. The action calls the hosted [JUnit Import Reconciler](https://junit-import-reconciler.defcronyke.workers.dev/) through the pinned [Release and Data QA client](https://github.com/defcron/release-data-qa-mcp/tree/cc3eeaf695f394643fc8c91adb15bddccc75c429/actions/testrail-reconcile).
 
+## Try the quote workflow
+
+The [quote smoke test](https://github.com/gptenv/testrail-junit-reconcile-action/actions/workflows/quote.yml) uses two synthetic JUnit shards and matching TestRail JSON. It runs on a GitHub-hosted Linux runner without a TestRail account or wallet. Open a run and expand **Preview a quote using a synthetic upload** to see the live payment terms.
+
+To rerun it under your own account, fork the repository, enable Actions in the fork, and open **Actions → Quote smoke test → Run workflow**. To see the comparison report format, open the [free worked result](https://junit-import-reconciler.defcronyke.workers.dev/example/shards).
+
+## Add the action to your workflow
+
 Run this step once after all shard uploads finish. Export every result page for the TestRail run and include the test export if any result omits its case ID. The [export guide](https://github.com/defcron/release-data-qa-mcp/tree/main/examples/testrail-ci) explains required fields and JUnit case mapping.
 
 ```yaml
